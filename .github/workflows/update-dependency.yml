@@ -25,14 +25,28 @@ jobs:
   update:
     name: Update dependency lower bound
     if: github.repository == 'Arm-Debug/executorch-extension-model-explorer'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'self-hosted-ubuntu-latest' }}
     steps:
+      - name: Read umbrella App credentials from Vault
+        id: vault
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4
+        with:
+          url: ${{ secrets.VAULT_URL }}
+          method: approle
+          roleId: ${{ secrets.VAULT_ROLE_ID }}
+          secretId: ${{ secrets.VAULT_SECRET_ID }}
+          namespace: ${{ vars.VAULT_NAMESPACE }}
+          exportEnv: false
+          secrets: |
+            kv/data/MLIA/CI?version=${{ vars.VAULT_CI_SECRET_VERSION || '0' }} ME_REPO_ACCESS_APP_ID | ME_REPO_ACCESS_APP_ID ;
+            kv/data/MLIA/CI?version=${{ vars.VAULT_CI_SECRET_VERSION || '0' }} ME_REPO_ACCESS_PRIVATE_KEY | ME_REPO_ACCESS_PRIVATE_KEY
+
       - name: Create internal umbrella update token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         id: get_app_token
         with:
-          app-id: ${{ secrets.ME_REPO_ACCESS_APP_ID }}
-          private-key: ${{ secrets.ME_REPO_ACCESS_PRIVATE_KEY }}
+          app-id: ${{ steps.vault.outputs.ME_REPO_ACCESS_APP_ID }}
+          private-key: ${{ steps.vault.outputs.ME_REPO_ACCESS_PRIVATE_KEY }}
           owner: Arm-Debug
           repositories: executorch-extension-model-explorer
           permission-contents: write
