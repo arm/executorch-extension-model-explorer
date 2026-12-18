@@ -29,7 +29,7 @@ classifiers = [
 ]
 
 dependencies = [
-  "pte-adapter-model-explorer>=0.2.1",
+  "pte-adapter-model-explorer>=0.2.2",
   "etrecord-adapter-model-explorer>=0.2.2",
   "etdump-data-provider-model-explorer>=0.1.1",
 ]
