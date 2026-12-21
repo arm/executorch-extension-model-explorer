@@ -40,7 +40,7 @@ dependencies = [
 dev = [
   "packaging>=24.0",
   "tomlkit>=0.13,<1",
-  "pytest==9.0.1",
+  "pytest==9.0.3",
   "pytest-timeout==2.4.0",
   "ruff==0.14.2",
   "pyright==1.1.407",
