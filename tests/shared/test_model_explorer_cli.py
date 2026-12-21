@@ -57,14 +57,6 @@ def test_model_explorer_smoke(
     env = os.environ.copy()
     env.setdefault("PYTHONIOENCODING", "utf-8")
     env.setdefault("PYTHONUNBUFFERED", "1")
-    repo_root = Path(__file__).resolve().parents[2]
-    pythonpath_entries = [
-        repo_root / "src",
-    ]
-    env["PYTHONPATH"] = os.pathsep.join(
-        [str(path) for path in pythonpath_entries]
-        + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
-    )
 
     proc = subprocess.Popen(  # nosec B603: trusted CLI path and parametrized test arguments.
         cmd,

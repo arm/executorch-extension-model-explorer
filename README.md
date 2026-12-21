@@ -28,7 +28,7 @@ profiling data in one package:
 
 ## Requirements
 
-- Python >=3.10, <3.13
+- Python >=3.10, <3.15
 - Model Explorer, provided by `ai-edge-model-explorer`
 - ExecuTorch Python packages for ETRecord and ETDump workflows
 - PTE delegate support packages installed through the PTE adapter:
